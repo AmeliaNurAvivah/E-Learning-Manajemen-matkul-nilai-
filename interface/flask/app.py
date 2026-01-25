@@ -8,10 +8,13 @@ def create_app():
 
     # register routes
     # from interface.flask.routes import tugas_bp
-    from interface.flask.materi_routes import materi_bp
+    # from interface.flask.materi_routes import materi_bp
+    from interface.flask.akademik_routes import akademik_bp
      
     # app.register_blueprint(tugas_bp)
-    app.register_blueprint(materi_bp)
+    # app.register_blueprint(materi_bp)
+    app.register_blueprint(akademik_bp)
+    
     
 
     # app.register_blueprint(main_bp)

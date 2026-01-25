@@ -1,0 +1,83 @@
+<h2>Dashboard Dosen</h2>
+
+<!-- MENU AKSI DOSEN -->
+<p>
+  <a href="{{ url_for('akademik.tambah_matkul') }}">➕ Tambah Mata Kuliah</a> |
+  <a href="{{ url_for('akademik.input_nilai') }}">📝 Input Nilai</a>
+  <a href="{{ url_for('akademik.tambah_mahasiswa') }}">👨‍🎓 Tambah Mahasiswa</a>
+</p>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <p class="flash {{ category }}">
+        {{ message }}
+      </p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<style>
+.flash {
+  font-weight: bold;
+  margin: 10px 0;
+}
+.flash.success {
+  color: green;
+}
+.flash.error {
+  color: red;
+}
+</style>
+
+<hr>
+
+<!-- DAFTAR MATA KULIAH -->
+<h3>Daftar Mata Kuliah</h3>
+
+<table border="1">
+<tr>
+    <th>Kode</th>
+    <th>Nama</th>
+    <th>SKS</th>
+    <th>Aksi</th>
+</tr>
+
+{% for m in matkul %}
+<tr>
+    <td>{{ m.kode }}</td>
+    <td>{{ m.nama }}</td>
+    <td>{{ m.sks }}</td>
+    <td>
+        <a href="{{ url_for('akademik.edit_matkul', id=m.id) }}">✏️ Edit</a> |
+        <a href="{{ url_for('akademik.hapus_matkul', id=m.id) }}"
+           onclick="return confirm('Yakin hapus mata kuliah ini?')">
+           🗑️ Hapus
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+
+<hr>
+
+<!-- DAFTAR MAHASISWA -->
+<h3>Daftar Mahasiswa</h3>
+
+<ul>
+{% for mhs in mahasiswa %}
+    <li>
+        <a href="{{ url_for('akademik.dashboard_mahasiswa', id=mhs[0]) }}">
+            {{ mhs[1] }}
+        </a>
+        |
+        <a href="{{ url_for('akademik.hapus_mahasiswa', id=mhs[0]) }}"
+           onclick="return confirm('Hapus mahasiswa ini?')">
+           🗑️ Hapus
+        </a>
+    </li>
+{% endfor %}
+</ul>
+

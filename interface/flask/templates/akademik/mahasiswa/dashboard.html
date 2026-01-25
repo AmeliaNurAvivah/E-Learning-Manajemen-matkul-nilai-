@@ -1,0 +1,31 @@
+<h2>Dashboard Mahasiswa</h2>
+
+<table border="1">
+<tr>
+    <th>Mata Kuliah</th>
+    <th>Nilai</th>
+    <th>Aksi</th>
+</tr>
+
+{% for n in nilai %}
+<tr>
+    <td>{{ n[1] }}</td>   
+    <td>{{ n[2] }}</td>   
+    
+        <td>
+    <a href="{{ url_for('akademik.edit_nilai', id=n[0]) }}">✏️ Edit</a> |
+    <a href="{{ url_for('akademik.hapus_nilai', id=n[0]) }}"
+       onclick="return confirm('Hapus nilai ini?')">
+       🗑️ Hapus
+    </a>
+</td>
+
+</tr>
+{% else %}
+<tr>
+    <td colspan="3">Belum ada nilai</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="{{ url_for('akademik.dashboard_dosen') }}">⬅ Kembali</a>

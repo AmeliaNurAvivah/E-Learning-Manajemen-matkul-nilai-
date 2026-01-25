@@ -1,0 +1,20 @@
+<h2>Tambah Mata Kuliah</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p style="color:red">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+<form method="post">
+    <label>Kode</label><br>
+    <input type="text" name="kode" required><br><br>
+
+    <label>Nama</label><br>
+    <input type="text" name="nama" required><br><br>
+
+    <label>SKS</label><br>
+    <input type="number" name="sks" min="1" required><br><br>
+
+    <button type="submit">Simpan</button>
+</form>
